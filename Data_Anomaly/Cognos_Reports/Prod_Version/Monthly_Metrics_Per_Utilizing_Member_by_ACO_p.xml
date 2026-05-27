@@ -1,0 +1,243 @@
+<report xmlns="http://developer.cognos.com/schemas/report/15.5/"           expressionLocale="en-us" useStyleVersion="11.6">
+	
+	<drillBehavior></drillBehavior>
+	<layouts>
+		<layout>
+			<reportPages>
+				<page name="Page1">
+					<style>
+						<defaultStyles>
+							<defaultStyle refStyle="pg"></defaultStyle>
+						</defaultStyles>
+					</style>
+					<pageBody>
+						<style>
+							<defaultStyles>
+								<defaultStyle refStyle="pb"></defaultStyle>
+							</defaultStyles>
+						</style>
+						<contents>
+						
+						<table><style><CSS value="border-collapse:collapse;width:99%"></CSS><defaultStyles><defaultStyle refStyle="tb"></defaultStyle><defaultStyle refStyle="GuidedLayoutMargin"></defaultStyle></defaultStyles></style><tableRows><tableRow><tableCells><tableCell><contents><textItem><dataSource><staticValue>Averages Per Utilizer by ACO</staticValue></dataSource><style><CSS value="font-size:18pt;font-weight:bold"></CSS></style></textItem></contents><style><CSS value="text-align:left;vertical-align:top;width:100%;height:40px"></CSS><defaultStyles><defaultStyle refStyle="ct"></defaultStyle></defaultStyles></style></tableCell></tableCells></tableRow></tableRows></table><table><style><CSS value="border-collapse:collapse;width:99%"></CSS><defaultStyles><defaultStyle refStyle="tb"></defaultStyle><defaultStyle refStyle="GuidedLayoutMargin"></defaultStyle></defaultStyles></style><tableRows><tableRow><tableCells><tableCell><contents></contents><style><CSS value="text-align:center;vertical-align:top;width:100%"></CSS></style></tableCell></tableCells></tableRow></tableRows></table><table><style><CSS value="border-collapse:collapse;width:75%"></CSS><defaultStyles><defaultStyle refStyle="tb"></defaultStyle><defaultStyle refStyle="GuidedLayoutMargin"></defaultStyle></defaultStyles></style><tableRows><tableRow><tableCells><tableCell><contents><textItem><dataSource><staticValue>ACO:  </staticValue></dataSource><style><CSS value="font-size:14pt"></CSS></style></textItem></contents><style><CSS value="font-size:12pt;font-weight:bold;width:46%;text-align:right"></CSS></style></tableCell><tableCell><contents>
+												
+												<textItem><dataSource><reportExpression>ParamDisplayValue('ACO')</reportExpression></dataSource></textItem>
+												</contents><style><CSS value="width:10%;text-align:left;font-size:14pt;font-weight:normal"></CSS></style></tableCell><tableCell><contents><textItem><dataSource><staticValue>Claim Type:  </staticValue></dataSource><style><CSS value="font-size:14pt;font-weight:bold"></CSS></style></textItem></contents><style><CSS value="font-size:12pt;font-weight:bold;width:20%;text-align:right"></CSS></style></tableCell><tableCell><contents>
+												
+												<textItem><dataSource><reportExpression>ParamDisplayValue('TYPE')</reportExpression></dataSource><style><CSS value="font-weight:normal"></CSS></style></textItem></contents><style><CSS value="font-size:14pt;font-weight:normal;width:9%;text-align:left"></CSS></style></tableCell><tableCell><contents><textItem><dataSource><staticValue>Year:   </staticValue></dataSource><style><CSS value="font-size:14pt"></CSS></style></textItem></contents><style><CSS value="font-size:12pt;font-weight:bold;width:9%;text-align:right"></CSS></style></tableCell><tableCell><contents>
+												<textItem><dataSource><reportExpression>ParamDisplayValue('YEAR')</reportExpression></dataSource><style><CSS value="font-weight:normal"></CSS></style></textItem></contents><style><CSS value="font-size:14pt;font-weight:normal;width:12%;text-align:left"></CSS></style></tableCell></tableCells></tableRow></tableRows></table><table>
+						<style><CSS value="border-collapse:collapse;width:100%"></CSS><defaultStyles><defaultStyle refStyle="tb"></defaultStyle><defaultStyle refStyle="GuidedLayoutMargin"></defaultStyle></defaultStyles></style>
+						  <tableRows>
+
+                          <tableRow>
+                            <tableCells>
+                              <tableCell>
+                                 <contents>
+								   <textItem><dataSource><reportExpression>ParamDisplayValue('ACO')</reportExpression></dataSource><style><CSS value="font-size:14pt;padding-right:5px"></CSS></style></textItem><textItem><dataSource><staticValue>Average Paid</staticValue></dataSource><style><CSS value="font-size:14pt"></CSS></style></textItem>
+								 </contents>
+								 <style><CSS value="width:50%;height:61px"></CSS></style>
+							  </tableCell>
+							  <tableCell><contents>
+							    <textItem><dataSource><reportExpression>ParamDisplayValue('ACO')</reportExpression></dataSource><style><CSS value="font-size:14pt;padding-right:5px"></CSS></style></textItem><textItem><dataSource><staticValue>Average Encounters</staticValue></dataSource><style><CSS value="font-size:14pt"></CSS></style></textItem>
+								</contents>
+								<style><CSS value="width:50%;height:61px"></CSS></style>
+							  </tableCell>						  
+							</tableCells>
+						 </tableRow>						 
+						 <tableRow>
+						 						 <tableCells>
+												   <tableCell>
+												     <contents>
+													   <vizControl name="Smooth line" type="com.ibm.vis.smoothLine">
+													     <vcDataSets><vcDataSet idDataSet="data" refDataStore="dataStore">
+														   <vcSlots>
+														     <vcSlotData idSlot="categories"><vcSlotDsColumns><vcSlotDsColumn dsSort="ascending" refDsColumn="DOS_YEAR_MONTH"></vcSlotDsColumn></vcSlotDsColumns></vcSlotData><vcSlotData idSlot="series"><vcSlotDsColumns><vcSlotMeasureGroup refSlot="values"></vcSlotMeasureGroup></vcSlotDsColumns></vcSlotData><vcSlotData idSlot="values"><vcSlotDsColumns><vcSlotDsColumn refDsColumn="Avg Total Paid" rollupMethod="average"></vcSlotDsColumn><vcSlotDsColumn refDsColumn="Avg Rolling Paid + 1 Stddev Rolling Paid" rollupMethod="average"></vcSlotDsColumn><vcSlotDsColumn refDsColumn="Avg Rolling Paid - 1 Stddev Rolling Paid" rollupMethod="average"></vcSlotDsColumn></vcSlotDsColumns></vcSlotData></vcSlots><XMLAttributes><XMLAttribute name="RS_hasExtraData" output="no" value="true"></XMLAttribute></XMLAttributes></vcDataSet></vcDataSets><vizPropertyValues><vizPropertyLengthValue name="vcWidth">100%</vizPropertyLengthValue><vizPropertyLengthValue name="vcHeight">500px</vizPropertyLengthValue><vizPropertyEnumValue name="itemAxis.ticks.labels.layoutMode">rotate</vizPropertyEnumValue></vizPropertyValues></vizControl></contents><style><CSS value="width:50%;padding-right:2%;border:1pt solid blue"></CSS></style></tableCell>
+															 <tableCell><contents><vizControl name="Smooth line2" type="com.ibm.vis.smoothLine">
+													     <vcDataSets><vcDataSet idDataSet="data" refDataStore="dataStore2">
+														   <vcSlots>
+														     <vcSlotData idSlot="categories"><vcSlotDsColumns><vcSlotDsColumn dsSort="ascending" refDsColumn="DOS_YEAR_MONTH"></vcSlotDsColumn></vcSlotDsColumns></vcSlotData><vcSlotData idSlot="series"><vcSlotDsColumns><vcSlotMeasureGroup refSlot="values"></vcSlotMeasureGroup></vcSlotDsColumns></vcSlotData><vcSlotData idSlot="values"><vcSlotDsColumns><vcSlotDsColumn refDsColumn="Avg Distinct Claims" rollupMethod="average"></vcSlotDsColumn><vcSlotDsColumn refDsColumn="Avg Rolling Claims + 1 Stddev Rolling Claims" rollupMethod="average"></vcSlotDsColumn><vcSlotDsColumn refDsColumn="Avg Rolling Claims - 1 Stddev Rolling Claims" rollupMethod="average"></vcSlotDsColumn></vcSlotDsColumns></vcSlotData></vcSlots></vcDataSet></vcDataSets><vizPropertyValues><vizPropertyLengthValue name="vcWidth">100%</vizPropertyLengthValue><vizPropertyLengthValue name="vcHeight">500px</vizPropertyLengthValue><vizPropertyEnumValue name="itemAxis.ticks.labels.layoutMode">rotate</vizPropertyEnumValue></vizPropertyValues></vizControl></contents><style><CSS value="width:50%;padding-left:2%;border:1pt solid blue"></CSS></style>
+															 </tableCell>
+															 </tableCells>
+															 </tableRow>
+					</tableRows>
+					</table>
+					<table>
+						<style><CSS value="border-collapse:collapse;width:100%"></CSS><defaultStyles><defaultStyle refStyle="tb"></defaultStyle><defaultStyle refStyle="GuidedLayoutMargin"></defaultStyle></defaultStyles></style>
+						  <tableRows>
+
+                          <tableRow>
+                            <tableCells>
+                              <tableCell>
+                                 <contents>
+								   <textItem><dataSource><reportExpression>ParamDisplayValue('ACO')</reportExpression></dataSource><style><CSS value="font-size:14pt;padding-right:5px"></CSS></style></textItem><textItem><dataSource><staticValue>Average Records</staticValue></dataSource><style><CSS value="font-size:14pt"></CSS></style></textItem>
+								 </contents>
+								 <style><CSS value="width:50%;height:61px"></CSS></style>
+							  </tableCell>
+							  <tableCell><contents>
+							    
+								</contents>
+								<style><CSS value="width:50%;height:61px"></CSS></style>
+							  </tableCell>						  
+							</tableCells>
+						 </tableRow>						 
+						 <tableRow>
+						 						 <tableCells>
+												   <tableCell>
+												     <contents>
+													   <vizControl name="Smooth line1" type="com.ibm.vis.smoothLine">
+													     <vcDataSets><vcDataSet idDataSet="data" refDataStore="dataStore">
+														   <vcSlots>
+														     <vcSlotData idSlot="categories"><vcSlotDsColumns><vcSlotDsColumn dsSort="ascending" refDsColumn="DOS_YEAR_MONTH"></vcSlotDsColumn></vcSlotDsColumns></vcSlotData><vcSlotData idSlot="series"><vcSlotDsColumns><vcSlotMeasureGroup refSlot="values"></vcSlotMeasureGroup></vcSlotDsColumns></vcSlotData><vcSlotData idSlot="values"><vcSlotDsColumns><vcSlotDsColumn refDsColumn="Avg Rec" rollupMethod="average"></vcSlotDsColumn><vcSlotDsColumn refDsColumn="Avg Rolling Rec + 1 Stddev Rolling Rec" rollupMethod="average"></vcSlotDsColumn><vcSlotDsColumn refDsColumn="Avg Rolling Rec - 1 Stddev Rolling Rec" rollupMethod="average"></vcSlotDsColumn></vcSlotDsColumns></vcSlotData></vcSlots><XMLAttributes><XMLAttribute name="RS_hasExtraData" output="no" value="true"></XMLAttribute></XMLAttributes></vcDataSet></vcDataSets><vizPropertyValues><vizPropertyLengthValue name="vcWidth">100%</vizPropertyLengthValue><vizPropertyLengthValue name="vcHeight">500px</vizPropertyLengthValue><vizPropertyEnumValue name="itemAxis.ticks.labels.layoutMode">rotate</vizPropertyEnumValue></vizPropertyValues></vizControl></contents><style><CSS value="width:50%;padding-right:2%;border:1pt solid blue"></CSS></style></tableCell>
+															 <tableCell><contents></contents><style><CSS value="width:50%;padding-left:2%;border:1pt solid blue"></CSS></style>
+															 </tableCell>
+															 </tableCells>
+															 </tableRow>
+					</tableRows>
+					</table></contents>
+					</pageBody>
+				</page>
+			</reportPages>
+		<promptPages><page name="Prompt page1">
+					<pageHeader>
+						<contents>
+							<block>
+								<contents>
+									<textItem>
+										<dataSource>
+											<staticValue></staticValue>
+										</dataSource>
+										<style>
+											<defaultStyles>
+												<defaultStyle refStyle="tt"></defaultStyle>
+											</defaultStyles>
+										</style>
+									</textItem>
+								</contents>
+								
+							<style><defaultStyles><defaultStyle refStyle="ta"></defaultStyle><defaultStyle refStyle="GuidedLayoutMargin"></defaultStyle></defaultStyles></style></block><table><style><CSS value="border-collapse:collapse;width:23%"></CSS><defaultStyles><defaultStyle refStyle="tb"></defaultStyle><defaultStyle refStyle="GuidedLayoutMargin"></defaultStyle></defaultStyles></style><tableRows><tableRow><tableCells><tableCell><contents></contents><style><CSS value="text-align:left;vertical-align:top;width:24%"></CSS></style></tableCell><tableCell><contents><textItem><dataSource><staticValue>Run Date</staticValue></dataSource></textItem></contents><style><CSS value="text-align:left;vertical-align:top;font-size:14pt;font-weight:bold;width:76%"></CSS></style></tableCell></tableCells></tableRow></tableRows></table>
+						</contents>
+						<style>
+							<defaultStyles>
+								<defaultStyle refStyle="hp"></defaultStyle>
+							</defaultStyles>
+						</style>
+					</pageHeader>
+					<pageBody>
+						<contents><selectValue parameter="Run_Date" refQuery="RUN_DATE"><useItem refDataItem="Run Date"></useItem><sortList><sortItem refDataItem="Run Date" sortOrder="descending"></sortItem></sortList></selectValue>
+						<table>
+						<style><CSS value="border-collapse:collapse;width:100%;height:245px"></CSS><defaultStyles><defaultStyle refStyle="tb"></defaultStyle><defaultStyle refStyle="GuidedLayoutMargin"></defaultStyle></defaultStyles></style>
+						  <tableRows>
+						    <tableRow>
+							  <tableCells>
+							    <tableCell>
+								  <contents>
+								    <table>
+									  <style><defaultStyles><defaultStyle refStyle="tb"></defaultStyle></defaultStyles><CSS value="border-collapse:collapse;width:100%;height:173px"></CSS></style>
+									  <tableRows>
+									    <tableRow><tableCells><tableCell><contents><textItem><dataSource><staticValue>ACO</staticValue></dataSource></textItem></contents><style><CSS value="text-align:center;font-size:14pt;font-weight:bold;height:47px"></CSS></style></tableCell><tableCell><contents><textItem><dataSource><staticValue>Claim Type</staticValue></dataSource></textItem></contents><style><CSS value="text-align:center;font-size:14pt;font-weight:bold;height:47px"></CSS></style></tableCell><tableCell><contents><textItem><dataSource><staticValue>DOS Year</staticValue></dataSource></textItem></contents><style><CSS value="text-align:center;font-size:14pt;font-weight:bold;height:47px"></CSS></style></tableCell><tableCell><contents></contents><style><CSS value="height:47px"></CSS></style></tableCell></tableCells></tableRow><tableRow>
+										  <tableCells>
+										    <tableCell>
+											  <contents>
+											    <selectValue parameter="ACO" refQuery="ACO" selectValueUI="radioGroup"><useItem refDataItem="CLAIM_ACO_MCE"></useItem><sortList><sortItem refDataItem="CLAIM_ACO_MCE"></sortItem></sortList></selectValue>
+																		</contents><style><CSS value="width:16%"></CSS></style></tableCell><tableCell><contents><selectValue parameter="TYPE" refQuery="TYPE" selectValueUI="radioGroup"><useItem refDataItem="CDE_CLM_TYPE"></useItem><sortList><sortItem refDataItem="CDE_CLM_TYPE"></sortItem></sortList></selectValue>
+																		</contents><style><CSS value="width:16%"></CSS></style></tableCell><tableCell><contents><selectValue multiSelect="true" parameter="YEAR" refQuery="YEAR" selectValueUI="checkboxGroup"><useItem refDataItem="DOS_YEAR"></useItem><sortList><sortItem refDataItem="DOS_YEAR"></sortItem></sortList></selectValue>
+																		</contents><style><CSS value="width:16%"></CSS></style></tableCell><tableCell><contents>
+																		</contents></tableCell></tableCells></tableRow>
+                                       </tableRows>
+								     </table>
+						          </contents>
+					<style><CSS value="height:256px"></CSS></style></tableCell>
+					</tableCells>
+						 </tableRow>
+					     </tableRows>
+					     </table></contents>
+						<style>
+							<defaultStyles>
+								<defaultStyle refStyle="py"></defaultStyle>
+							</defaultStyles>
+						</style>
+					</pageBody>
+					<pageFooter>
+						<contents>
+							<promptButton type="cancel">
+								<contents></contents>
+								<style>
+									<defaultStyles>
+										<defaultStyle refStyle="bp"></defaultStyle>
+									</defaultStyles>
+								</style>
+							</promptButton>
+							<promptButton type="back">
+								<contents></contents>
+								<style>
+									<defaultStyles>
+										<defaultStyle refStyle="bp"></defaultStyle>
+									</defaultStyles>
+								</style>
+							</promptButton>
+							<promptButton type="next">
+								<contents></contents>
+								<style>
+									<defaultStyles>
+										<defaultStyle refStyle="bp"></defaultStyle>
+									</defaultStyles>
+								</style>
+							</promptButton>
+							<promptButton type="finish">
+								<contents></contents>
+								<style>
+									<defaultStyles>
+										<defaultStyle refStyle="bp"></defaultStyle>
+									</defaultStyles>
+								</style>
+							</promptButton>
+						</contents>
+						<style>
+							<defaultStyles>
+								<defaultStyle refStyle="fp"></defaultStyle>
+							</defaultStyles>
+						</style>
+					</pageFooter>
+					<style>
+						<defaultStyles>
+							<defaultStyle refStyle="pp"></defaultStyle>
+						</defaultStyles>
+					</style>
+				</page>
+			</promptPages></layout>
+	</layouts>
+<queries>
+  <query name="Query1">
+    <source>
+	  <model></model>
+	</source>
+	<selection><dataItem aggregate="none" name="DOS_YEAR_MONTH" rollupAggregate="none">
+	    <expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[DOS_YEAR_MONTH]
+	    </expression>
+	    <XMLAttributes>
+	    <XMLAttribute name="RS_dataType" output="no" value="3"></XMLAttribute>
+		<XMLAttribute name="RS_dataUsage" output="no" value="0"></XMLAttribute>
+		</XMLAttributes>
+      </dataItem><dataItem aggregate="average" name="Avg Total Paid">
+	 <expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[AVG_TOTAL_PD]
+	 </expression>
+	 <XMLAttributes>
+	 <XMLAttribute name="RS_dataType" output="no" value="2"></XMLAttribute>
+	 <XMLAttribute name="RS_dataUsage" output="no" value="2"></XMLAttribute>
+	 </XMLAttributes>
+	 </dataItem><dataItem aggregate="none" name="Claim ACO Mce" rollupAggregate="none"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[CLAIM_ACO_MCE]</expression><XMLAttributes><XMLAttribute name="RS_dataType" output="no" value="3"></XMLAttribute><XMLAttribute name="RS_dataUsage" output="no" value="1"></XMLAttribute></XMLAttributes></dataItem><dataItem aggregate="average" name="Avg Distinct Claims"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[AVG_DISTINCT_CLAIMS]</expression><XMLAttributes><XMLAttribute name="RS_dataType" output="no" value="2"></XMLAttribute><XMLAttribute name="RS_dataUsage" output="no" value="2"></XMLAttribute></XMLAttributes></dataItem><dataItem aggregate="average" name="Avg Rec"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[AVG_REC]</expression><XMLAttributes><XMLAttribute name="RS_dataType" output="no" value="2"></XMLAttribute><XMLAttribute name="RS_dataUsage" output="no" value="2"></XMLAttribute></XMLAttributes></dataItem><dataItem aggregate="average" name="Avg Rolling Paid - 1 Stddev Rolling Paid"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[Avg_Rolling_Paid_1_Stddev_Rolling_Paid_1]</expression><XMLAttributes><XMLAttribute name="RS_dataType" output="no" value="2"></XMLAttribute><XMLAttribute name="RS_dataUsage" output="no" value="2"></XMLAttribute></XMLAttributes></dataItem><dataItem aggregate="average" name="Avg Rolling Paid + 1 Stddev Rolling Paid"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[Avg_Rolling_Paid_1_Stddev_Rolling_Paid]</expression><XMLAttributes><XMLAttribute name="RS_dataType" output="no" value="2"></XMLAttribute><XMLAttribute name="RS_dataUsage" output="no" value="2"></XMLAttribute></XMLAttributes></dataItem><dataItem aggregate="average" name="Avg Rolling Rec - 1 Stddev Rolling Rec"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[Avg_Rolling_Rec_1_Stddev_Rolling_Rec_1]</expression><XMLAttributes><XMLAttribute name="RS_dataType" output="no" value="2"></XMLAttribute><XMLAttribute name="RS_dataUsage" output="no" value="2"></XMLAttribute></XMLAttributes></dataItem><dataItem aggregate="average" name="Avg Rolling Rec + 1 Stddev Rolling Rec"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[Avg_Rolling_Rec_1_Stddev_Rolling_Rec]</expression><XMLAttributes><XMLAttribute name="RS_dataType" output="no" value="2"></XMLAttribute><XMLAttribute name="RS_dataUsage" output="no" value="2"></XMLAttribute></XMLAttributes></dataItem><dataItem aggregate="average" name="Avg Rolling Claims - 1 Stddev Rolling Claims"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[Avg_Rolling_Claims_1_Stddev_Rolling_Claims_1]</expression><XMLAttributes><XMLAttribute name="RS_dataType" output="no" value="2"></XMLAttribute><XMLAttribute name="RS_dataUsage" output="no" value="2"></XMLAttribute></XMLAttributes></dataItem><dataItem aggregate="average" name="Avg Rolling Claims + 1 Stddev Rolling Claims"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[Avg_Rolling_Claims_1_Stddev_Rolling_Claims]</expression><XMLAttributes><XMLAttribute name="RS_dataType" output="no" value="2"></XMLAttribute><XMLAttribute name="RS_dataUsage" output="no" value="2"></XMLAttribute></XMLAttributes></dataItem>
+	  
+	  
+	 
+	 
+	 
+	 
+	 </selection>
+	 
+	 
+	 
+	 
+	 <detailFilters><detailFilter use="optional"><filterExpression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[DOS_YEAR] in ?YEAR?</filterExpression></detailFilter><detailFilter use="optional"><filterExpression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[CLAIM_ACO_MCE] in ?ACO?</filterExpression></detailFilter><detailFilter use="optional"><filterExpression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[CDE_CLM_TYPE] in ?TYPE?</filterExpression></detailFilter><detailFilter><filterExpression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[RUN_DATE] = ?Run_Date?</filterExpression></detailFilter></detailFilters></query><query name="ACO"><source><model></model></source><selection><dataItem aggregate="none" name="CLAIM_ACO_MCE"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[CLAIM_ACO_MCE]</expression></dataItem><dataItem aggregate="none" name="Claim ACO Mce" rollupAggregate="none"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[CLAIM_ACO_MCE]</expression><XMLAttributes><XMLAttribute name="RS_dataType" output="no" value="3"></XMLAttribute><XMLAttribute name="RS_dataUsage" output="no" value="1"></XMLAttribute></XMLAttributes></dataItem></selection></query><query name="YEAR"><source><model></model></source><selection><dataItem aggregate="none" name="DOS_YEAR"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[DOS_YEAR]</expression></dataItem></selection></query><query name="TYPE"><source><model></model></source><selection><dataItem aggregate="none" name="CDE_CLM_TYPE"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[CDE_CLM_TYPE]</expression></dataItem></selection></query>
+	<query name="RUN_DATE"><source><model></model></source><selection><dataItem aggregate="none" name="Run Date"><expression>[C].[C_DA_Data_Module_v19_01_12_2021_edited].[INF_DA_MNTH_UTIL_MEM_MCO_ACO_CLMTYP_V1_9].[RUN_DATE]</expression></dataItem></selection></query></queries><XMLAttributes><XMLAttribute name="RS_CreateExtendedDataItems" value="true" output="no"></XMLAttribute><XMLAttribute name="listSeparator" value="," output="no"></XMLAttribute><XMLAttribute name="decimalSeparator" value="." output="no"></XMLAttribute><XMLAttribute name="RS_modelModificationTime" value="2021-03-29T19:51:20.989Z" output="no"/></XMLAttributes><classStyles><classStyle name="GuidedLayoutLeftPadding"><CSS value="padding-left:5px;border-top-width:1px;border-bottom-width:1px;border-left-width:1px;border-right-width:1px"></CSS></classStyle><classStyle name="GuidedLayoutTopPadding"><CSS value="padding-top:5px;border-top-width:1px;border-bottom-width:1px;border-left-width:1px;border-right-width:1px"></CSS></classStyle><classStyle name="GuidedLayoutRightPadding"><CSS value="padding-right:5px;border-top-width:1px;border-bottom-width:1px;border-left-width:1px;border-right-width:1px"></CSS></classStyle><classStyle name="GuidedLayoutBottomPadding"><CSS value="padding-bottom:5px;border-top-width:1px;border-bottom-width:1px;border-left-width:1px;border-right-width:1px"></CSS></classStyle><classStyle name="GuidedLayoutMargin"><CSS value="margin-bottom:10px"></CSS></classStyle></classStyles>
+	 <modelPath type="module">/content/folder[@name='Data Quality (DQ)']/folder[@name='Data module']/module[@name='DA Data Module v19_01-12-2021 edited']</modelPath>
+	 <reportDataStores><reportDataStore name="dataStore"><dsSource><dsV5ListQuery refQuery="Query1"><dsV5DataItems><dsV5DataItem dsColumnType="indexed" refDataItem="DOS_YEAR_MONTH"></dsV5DataItem><dsV5DataItem dsColumnType="value" refDataItem="Avg Total Paid"></dsV5DataItem><dsV5DataItem dsColumnType="value" refDataItem="Avg Rec"></dsV5DataItem><dsV5DataItem dsColumnType="value" refDataItem="Avg Rolling Paid - 1 Stddev Rolling Paid"></dsV5DataItem><dsV5DataItem dsColumnType="value" refDataItem="Avg Rolling Paid + 1 Stddev Rolling Paid"></dsV5DataItem><dsV5DataItem dsColumnType="value" refDataItem="Avg Rolling Rec - 1 Stddev Rolling Rec"></dsV5DataItem><dsV5DataItem dsColumnType="value" refDataItem="Avg Rolling Rec + 1 Stddev Rolling Rec"></dsV5DataItem></dsV5DataItems></dsV5ListQuery></dsSource></reportDataStore><reportDataStore name="dataStore2"><dsSource><dsV5ListQuery refQuery="Query1"><dsV5DataItems><dsV5DataItem dsColumnType="indexed" refDataItem="DOS_YEAR_MONTH"></dsV5DataItem><dsV5DataItem dsColumnType="value" refDataItem="Avg Distinct Claims"></dsV5DataItem><dsV5DataItem dsColumnType="value" refDataItem="Avg Rolling Claims - 1 Stddev Rolling Claims"></dsV5DataItem><dsV5DataItem dsColumnType="value" refDataItem="Avg Rolling Claims + 1 Stddev Rolling Claims"></dsV5DataItem></dsV5DataItems></dsV5ListQuery></dsSource></reportDataStore></reportDataStores>
+	 <reportName>Monthly_Metrics_Per_Utilizing_Member_by_ACO</reportName></report>
